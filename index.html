@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Week by Week: is my Bodywise routine working?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Figtree:wght@400;600&display=swap">
+<style>
+:root{--bg:#fbf7f9;--panel:#fff;--ink:#2b1633;--mute:#6f5c76;--line:#e8dce6;--acc:#7a2e6e;--onacc:#fff;--mint:#c9ecdf;--mintink:#0f5a41;--peach:#ffd9c6;--peachink:#8a3a14;--sky:#e9e2fb;--skyink:#4a2f94;--hero:#2b1633;--heroink:#fbf1f8;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171019;--panel:#231829;--ink:#f6ecf5;--mute:#b9a5bf;--line:#3a2b41;--acc:#e6a8da;--onacc:#2b1633;--mint:#1c3d31;--mintink:#a5e6cb;--peach:#4a2d1e;--peachink:#ffc7a8;--sky:#2e2549;--skyink:#cbbcff;--hero:#0f0a12;--heroink:#fbf1f8;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171019;--panel:#231829;--ink:#f6ecf5;--mute:#b9a5bf;--line:#3a2b41;--acc:#e6a8da;--onacc:#2b1633;--mint:#1c3d31;--mintink:#a5e6cb;--peach:#4a2d1e;--peachink:#ffc7a8;--sky:#2e2549;--skyink:#cbbcff;--hero:#0f0a12;--heroink:#fbf1f8;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,"Segoe UI",system-ui,sans-serif}
+h1,h2,.big{font-family:"Bricolage Grotesque",Georgia,serif;letter-spacing:-.01em}
+.hero{background:var(--hero);color:var(--heroink);padding:44px 20px 64px;border-radius:0 0 36px 36px}
+.wrap{max-width:660px;margin:0 auto}
+.hero h1{font-size:clamp(2rem,7vw,2.9rem);line-height:1.08;margin:0 0 14px;font-weight:700}
+.hero p{margin:0;max-width:34em;opacity:.85}
+.strip{display:flex;gap:6px;margin-top:26px;align-items:flex-end;height:34px}
+.strip i{flex:1;border-radius:6px;background:#fbf1f8;opacity:.18}
+.strip i:nth-child(n+4):nth-child(-n+8){opacity:.5;background:#c9ecdf}
+.strip i:nth-child(10){opacity:1;background:#ffd9c6}
+main{padding:0 20px 56px}
+.name{font:700 1.2rem "Bricolage Grotesque",Georgia,serif;color:#ffd9c6;margin:0 0 20px}
+section{margin-top:34px}
+h2{font-size:1.3rem;margin:0 0 4px;font-weight:600}
+.sub{color:var(--mute);margin:0 0 14px}
+.tiles{display:grid;gap:10px}
+.tile{font:inherit;color:inherit;text-align:left;background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:14px 16px 14px 70px;cursor:pointer;width:100%;position:relative;min-height:68px}
+.tile::before{content:"";position:absolute;left:14px;top:14px;width:40px;height:40px;border-radius:50%;background:var(--c)}
+.tile b{display:block}
+.tile span{color:var(--mute);font-size:.92rem}
+.tile[aria-pressed="true"]{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 22%,transparent)}
+.tile[aria-pressed="true"]::after{content:"\2713";position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--acc);font-weight:700;font-size:1.2rem}
+.seg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(min-width:520px){.seg{grid-template-columns:repeat(4,1fr)}}
+.pill{font:600 .95rem inherit;color:inherit;background:var(--panel);border:2px solid var(--line);border-radius:999px;padding:11px 8px;cursor:pointer}
+.pill[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+label{font-weight:600;display:block;margin:0 0 8px}
+.num{display:flex;align-items:center;gap:10px;margin-bottom:22px}
+input{font:600 1.3rem inherit;color:inherit;background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:10px 14px;width:110px;text-align:center}
+.go{font:700 1.05rem "Bricolage Grotesque",sans-serif;background:var(--acc);color:var(--onacc);border:0;border-radius:999px;padding:16px 24px;width:100%;margin-top:26px;cursor:pointer}
+.go:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.verdict{border-radius:24px;padding:22px 22px 20px}
+.verdict .big{font-size:1.65rem;line-height:1.15;margin:0 0 8px;font-weight:700}
+.verdict p{margin:0}
+.verdict.ok{background:var(--mint);color:var(--mintink)}
+.verdict.wait{background:var(--sky);color:var(--skyink)}
+.verdict.warn{background:var(--peach);color:var(--peachink)}
+.journey{background:var(--panel);border:2px solid var(--line);border-radius:24px;padding:22px 20px 16px;margin-top:14px}
+.track{position:relative;height:22px;border-radius:11px;background:var(--line);margin:46px 4px 8px}
+.zone{position:absolute;top:0;bottom:0;border-radius:11px;background:var(--mint)}
+.zone em{position:absolute;top:100%;left:0;margin-top:6px;font-style:normal;font-size:.78rem;color:var(--mute);white-space:nowrap}
+.pin{position:absolute;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:var(--acc);border:4px solid var(--panel);box-shadow:0 2px 8px rgba(0,0,0,.25);transition:left 1s cubic-bezier(.2,.8,.2,1)}
+.pin i{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);font:600 .85rem Figtree,sans-serif;font-style:normal;background:var(--ink);color:var(--bg);padding:3px 10px;border-radius:999px;white-space:nowrap}
+.ends{display:flex;justify-content:space-between;font-size:.8rem;color:var(--mute);margin-top:30px}
+.tip{margin:12px 0 0}
+.checks{list-style:none;padding:0;margin:12px 0 0}
+.checks li{display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.checks li::before{content:"";flex:none;width:20px;height:20px;margin-top:3px;border:2px solid var(--acc);border-radius:6px}
+.hist{color:var(--mute);font-size:.92rem;padding:0;list-style:none;margin:8px 0}
+.link{font:inherit;background:none;border:0;color:var(--acc);text-decoration:underline;cursor:pointer;padding:6px 0}
+.note{font-size:.84rem;color:var(--mute);margin-top:34px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.pin{transition:none}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<p class="name">Week by Week</p>
+<h1>Not sure your routine is working?</h1>
+<p>Tell us what you use and what you see. We’ll show where you are on a typical timeline, what to check, and when it’s time to ask an expert.</p>
+<div class="strip" aria-hidden="true"><i style="height:30%"></i><i style="height:38%"></i><i style="height:46%"></i><i style="height:56%"></i><i style="height:64%"></i><i style="height:72%"></i><i style="height:80%"></i><i style="height:88%"></i><i style="height:94%"></i><i style="height:100%"></i></div>
+</div></header>
+<main><div class="wrap">
+<section aria-labelledby="s1"><h2 id="s1">What are you using?</h2><p class="sub">Pick one to start.</p><div class="tiles" id="concerns"></div></section>
+<section aria-labelledby="s2"><h2 id="s2">How is it going?</h2><p class="sub">Be honest, there are no wrong answers.</p>
+<label for="weeks">Weeks of regular use</label>
+<div class="num"><input id="weeks" type="number" min="0" max="104" inputmode="numeric" placeholder="6"><span class="sub" style="margin:0">weeks</span></div>
+<label id="rl">What do you see so far?</label><div class="seg" id="ratings" role="group" aria-labelledby="rl"></div>
+<button class="go" id="check" disabled>Check my progress</button></section>
+<section id="result" hidden></section>
+<section id="logCard" hidden><h2>Your past check-ins</h2><ul class="hist" id="log"></ul><button class="link" id="clear">Clear history</button></section>
+<p class="note">Timelines are general estimates to help you judge progress, not official Bodywise claims or medical advice. Nothing you enter leaves this page, and no personal details are asked for.</p>
+</div></main>
+<script>
+const C={
+pits:{name:"Underarm roll-on",sub:"Odour and pigmentation",col:"#ffb3a0",start:2,end:8,
+ tip:"Odour control is often noticed within the first couple of weeks. Pigmentation usually takes longer, around 4 to 8 weeks.",
+ checks:["Apply daily on clean, dry skin, ideally at the same time each day.","Give it the full period before judging pigmentation: it fades slowly.","Take a photo in the same light every 2 weeks so you can compare instead of guessing.","If you feel burning or itching, stop and ask a doctor."]},
+legs:{name:"Exfoliating body wash",sub:"Strawberry legs and tan",col:"#a8dcc6",start:3,end:12,
+ tip:"Skin often feels smoother within a few washes. Bumps and tan usually take longer, around 6 to 12 weeks, and bumpy skin can come back.",
+ checks:["Note how often you use it. Daily scrubbing can irritate, while rare use may show little change.","Moisturise after washing: dry skin makes bumps look worse.","Photograph the same patch of skin every 2 weeks in the same light.","Shaving or tight clothing can cause fresh bumps that look like no progress."]},
+hair:{name:"Hair fall shampoo",sub:"Hair fall",col:"#cdbdf5",start:12,end:24,
+ tip:"Hair fall changes slowly. Most people need around 3 to 6 months of regular use before they can judge any change.",
+ checks:["Hair fall also changes with season, water, stress and diet. Note any recent change in these.","Count strands the same way each time, for example the hair you collect after one wash, once every 2 weeks.","Wash on a regular schedule so your counts can be compared.","Hair fall that increases, or leaves bald patches, is worth showing to a dermatologist."]}};
+const R=[["better","Clearly better"],["little","A little better"],["same","No change"],["worse","Worse"]];
+const LS="routine-check-log";let concern=null,rating=null;
+const $=id=>document.getElementById(id);
+function load(){try{return JSON.parse(localStorage.getItem(LS)||"[]")}catch(e){return[]}}
+function save(a){try{localStorage.setItem(LS,JSON.stringify(a))}catch(e){}}
+function ready(){const w=$("weeks").value;$("check").disabled=!(concern&&rating&&w!==""&&+w>=0)}
+$("concerns").innerHTML=Object.entries(C).map(([k,v])=>`<button class="tile" style="--c:${v.col}" data-k="${k}" aria-pressed="false"><b>${v.name}</b><span>${v.sub}</span></button>`).join("");
+$("ratings").innerHTML=R.map(([k,t])=>`<button class="pill" data-r="${k}" aria-pressed="false">${t}</button>`).join("");
+document.addEventListener("click",e=>{const b=e.target.closest(".tile,.pill");if(!b)return;
+ b.parentElement.querySelectorAll("[aria-pressed]").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");
+ if(b.dataset.k)concern=b.dataset.k;if(b.dataset.r)rating=b.dataset.r;ready()});
+$("weeks").addEventListener("input",ready);
+function verdict(c,w,r){const d=C[c];
+ if(w<d.start)return{t:"wait",h:"Too early to judge",b:r==="worse"?"You’re only "+w+" weeks in, but it looks worse. If you have irritation, stop and ask a doctor or Bodywise support.":"You’re only "+w+" weeks in. Most people need at least "+d.start+" weeks before change shows. Keep going and check again in 2 weeks."};
+ if(r==="better")return{t:"ok",h:"It’s working for you",b:"Your results match the typical timeline. Keep your routine steady, and take a photo or note now so you can see how far you’ve come."};
+ if(r==="worse")return{t:"warn",h:"Worse is a signal to act",b:"If your skin or hair looks worse, don’t wait it out. Stop if you feel irritation, and ask Bodywise support or a dermatologist whether this product suits you."};
+ if(w<=d.end)return r==="little"?{t:"wait",h:"Early progress, still in the usual window",b:"A small change at this stage is normal. Keep going and compare with your next check-in in 2 weeks."}:{t:"wait",h:"No change yet, but still in the usual window",b:"You’re "+w+" weeks in and results often take up to "+d.end+". Go through the checklist below and check again in 2 to 4 weeks."};
+ return r==="little"?{t:"warn",h:"Slower than usual",b:"You’re past the typical "+d.end+" weeks with only a small change. Run through the checklist, then ask Bodywise support or a dermatologist whether to adjust your routine."}:{t:"warn",h:"Past the usual window with no change",b:"You’ve used it for "+w+" weeks and the typical window is up to "+d.end+". Rather than waiting longer, review the checklist and ask Bodywise support or a dermatologist whether this product suits you."};}
+function show(){const w=+$("weeks").value,d=C[concern],v=verdict(concern,w,rating);
+ const max=Math.max(d.end*1.25,w*1.1),pc=x=>Math.min(97,x/max*100);
+ $("result").hidden=false;
+ $("result").innerHTML=`<div class="verdict ${v.t}"><p class="big">${v.h}</p><p>${v.b}</p></div>
+ <div class="journey"><h2>Where you are</h2>
+ <div class="track" role="img" aria-label="You are at week ${w}. Results are typically judged between week ${d.start} and week ${d.end}."><div class="zone" style="left:${pc(d.start)}%;width:${pc(d.end)-pc(d.start)}%"><em>Typical results: weeks ${d.start} to ${d.end}</em></div><div class="pin" id="pin" style="left:0"><i${pc(w)>80?' style="transform:translateX(-80%)"':""}>You: week ${w}</i></div></div>
+ <div class="ends"><span>Week 0</span><span>Week ${Math.round(max)}</span></div>
+ <p class="tip">${d.tip}</p></div>
+ <div class="journey"><h2>Check these before deciding</h2><ul class="checks">${d.checks.map(c=>`<li>${c}</li>`).join("")}</ul></div>`;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{$("pin").style.left=pc(w)+"%"}));
+ const a=load();a.unshift({c:concern,w,r:rating,d:new Date().toLocaleDateString("en-IN",{day:"numeric",month:"short"})});save(a.slice(0,8));
+ drawLog();$("result").scrollIntoView({behavior:"smooth",block:"start"});}
+function drawLog(){const a=load();$("logCard").hidden=!a.length;
+ $("log").innerHTML=a.map(x=>`<li>${x.d}: ${C[x.c].name}, week ${x.w}, ${R.find(r=>r[0]===x.r)[1].toLowerCase()}</li>`).join("")}
+$("check").addEventListener("click",show);
+$("clear").addEventListener("click",()=>{save([]);drawLog()});
+drawLog();
+</script>
+</body>
+</html>
